@@ -47,8 +47,28 @@ export function buildWorld(scene, ren, data) {
  * Start at the place marked "start": true (on its village road, facing in).
  * Without one: the road closest to the busiest 150 m block of houses.
  */
+const VILLAGE = [750, 500]; // the densest part of the village
+
 function startSpot(w, places) {
   const s0 = places.find((p) => p.start);
+  if (s0 && s0.type !== 'chauraha') {
+    // on the village road beside the place, facing along it towards the village
+    let bd = Infinity, best = null;
+    for (const way of w.ways) if (way.k.startsWith('h_') && way.k !== 'h_primary' && !way.kit) for (let i = 1; i < way.p.length; i++) {
+      const a = way.p[i - 1], b = way.p[i];
+      const dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz || 1;
+      const t = Math.max(0, Math.min(1, ((s0.x - a[0]) * dx + (s0.z - a[1]) * dz) / l2));
+      const x = a[0] + dx * t, z = a[1] + dz * t, d = Math.hypot(x - s0.x, z - s0.z);
+      if (d < bd) { bd = d; best = { x, z, dx, dz }; }
+    }
+    if (best) {
+      const l = Math.hypot(best.dx, best.dz) || 1;
+      let ux = best.dx / l, uz = best.dz / l;
+      if (ux * (VILLAGE[0] - best.x) + uz * (VILLAGE[1] - best.z) < 0) { ux = -ux; uz = -uz; }
+      // a little before the spot, keeping left
+      return { x: best.x - ux * 12 + uz * 2, z: best.z - uz * 12 - ux * 2, h: Math.atan2(-ux, -uz) };
+    }
+  }
   if (s0) {
     // on the main road, ~40 m before the chauraha, riding towards it
     let best = null, bd = Infinity;

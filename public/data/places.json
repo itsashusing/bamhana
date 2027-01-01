@@ -3,15 +3,15 @@
   "name": "Chauraha, Unnao–Hardoi road",
   "type": "chauraha",
   "x": 336.7,
-  "z": 1477.3,
-  "start": true
+  "z": 1477.3
  },
  {
   "name": "Jay Badadeo Baba mandir",
   "type": "mandir_maidan",
   "lat": 26.7128496,
   "lon": 80.3779581,
-  "face": 0
+  "face": 0,
+  "start": true
  },
  {
   "name": "Gopal Pur",

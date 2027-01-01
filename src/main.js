@@ -112,7 +112,7 @@ async function main() {
       $('mkicker').textContent = 'Mission';
       $('mresults').hidden = true;
       $('mtitle').textContent = 'Race to the railway line';
-      $('mtext').textContent = 'Race Golu, Bablu and Pintu from Badadeo Baba mandir through the village to the railway line. Pass every checkpoint in order.';
+      $('mtext').textContent = 'Race Monku Raj, Bablu and Pintu Bhaiya from Badadeo Baba mandir through the village to the railway line. Pass every checkpoint in order.';
       $('mtimeL').textContent = 'Best time';
       $('mbest').textContent = race.best ? fmtTime(race.best) : '–';
       $('mgo').textContent = 'Start race';

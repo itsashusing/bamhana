@@ -29,6 +29,7 @@ export function buildCountryside(scene, w, rnd, ground, keepOut = []) {
   const trees = { safeda: [], shisham: [], neem: [], aam: [] };
   roadsideTrees(w, rnd, density, clearOf, trees);
   const patches = cropPatches(w, rnd, density, clearOf);
+  w.fields = patches;
   orchards(w, rnd, density, clearOf, trees, patches);
   plantTrees(scene, rnd, trees, w.obstacles);
   plantCrops(scene, rnd, ground, patches);
@@ -131,6 +132,19 @@ function plantTrees(scene, rnd, trees, obs) {
 }
 
 // ---------- fields ----------
+/** Where roads meet or end: the ends of every road and points two roads share. */
+function junctions(w) {
+  if (w._junctions) return w._junctions;
+  const seen = new Map(), out = [];
+  for (const way of w.ways) if (way.k.startsWith('h_')) way.p.forEach((q, i) => {
+    const k = Math.round(q[0]) + ',' + Math.round(q[1]);
+    const n = (seen.get(k) || 0) + 1;
+    seen.set(k, n);
+    if (i === 0 || i === way.p.length - 1 || n === 2) out.push(q);
+  });
+  return (w._junctions = out);
+}
+
 function cropPatches(w, rnd, density, clearOf) {
   const out = [];
   const roads = w.ways.filter((x) => x.k.startsWith('h_'));
@@ -143,12 +157,16 @@ function cropPatches(w, rnd, density, clearOf) {
     const off = (ROAD_STYLE[way.k] || { w: 4 }).w / 2 + 7 + wid / 2 + rnd() * 40;
     const x = a[0] + ux * t + uz * off * side, z = a[1] + uz * t - ux * off * side;
     if (density(x, z) > 40) continue;
-    // the whole patch must be free: centre, corners and edge middles
+    // the whole patch must be free, checked every ~3 m (corners alone let a road cut through,
+    // user 2027-01-01), and a field stays well back from the roads so a crossing stays open
     let ok = true;
-    for (const [p, q] of [[0, 0], [1, 1], [1, -1], [-1, 1], [-1, -1], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const px = x + ux * p * len / 2 + uz * q * wid / 2, pz = z + uz * p * len / 2 - ux * q * wid / 2;
-      if (!clearOf(px, pz, 6, 2)) { ok = false; break; }
+    const nl = Math.ceil(len / 3), nw = Math.ceil(wid / 3);
+    for (let p = 0; p <= nl && ok; p++) for (let q = 0; q <= nw; q++) {
+      const a = (p / nl - 0.5) * len, c = (q / nw - 0.5) * wid;
+      const px = x + ux * a + uz * c, pz = z + uz * a - ux * c;
+      if (!clearOf(px, pz, 6, 6)) { ok = false; break; }
     }
+    if (ok && junctions(w).some(([jx, jz]) => Math.hypot(jx - x, jz - z) < Math.hypot(len, wid) / 2 + 20)) ok = false;
     const r = Math.hypot(len, wid) / 2;
     if (!ok || out.some((o) => Math.hypot(o.x - x, o.z - z) < o.r + r + 2)) continue;
     const k = rnd();

@@ -77,9 +77,9 @@ function resample(pts, step) {
 
 // ---------- riders you race against ----------
 export const RIVALS = [
-  { name: 'Golu', skill: 0.95, lane: -1.2, paint: 0x8e1d1d, stripe: 0xf0c419, look: { skin: 0x8a5a3b, hair: 0x15100c, kurta: 0x2b6cb0, pants: 0x2f3540, gamchha: null, shoe: 0x222222, eyes: 0x111111 } },
+  { name: 'Monku Raj', skill: 0.95, lane: -1.2, paint: 0x8e1d1d, stripe: 0xf0c419, look: { skin: 0x8a5a3b, hair: 0x15100c, kurta: 0x2b6cb0, pants: 0x2f3540, gamchha: null, shoe: 0x222222, eyes: 0x111111 } },
   { name: 'Bablu', skill: 0.9, lane: 1.2, paint: 0x1f3f8a, stripe: 0xffffff, look: { skin: 0xa8734d, hair: 0x15100c, kurta: 0xe07b1f, pants: 0x4a4d55, gamchha: 0xffffff, shoe: 0x3b2618, eyes: 0x111111 } },
-  { name: 'Pintu', skill: 0.85, lane: -0.6, paint: 0x2d2f33, stripe: 0x2fa35a, look: { skin: 0x9a6542, hair: 0x15100c, kurta: 0x2f8a57, pants: 0xd8d2c0, gamchha: 0xc4302b, shoe: 0x6b4a2e, eyes: 0x111111 } },
+  { name: 'Pintu Bhaiya', skill: 0.85, lane: -0.6, paint: 0x2d2f33, stripe: 0x2fa35a, look: { skin: 0x9a6542, hair: 0x15100c, kurta: 0x2f8a57, pants: 0xd8d2c0, gamchha: 0xc4302b, shoe: 0x6b4a2e, eyes: 0x111111 } },
 ];
 
 /** Where along the route (index into pts, every 4 m) a body is: searched near its last index. */
@@ -126,7 +126,7 @@ function nameTag(ren, text, color) {
   g.fillStyle = color;
   g.font = '800 32px "Baloo 2", system-ui, sans-serif';
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText(text, 128, 34);
+  g.fillText(text, 128, 34, 220);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
