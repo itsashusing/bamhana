@@ -16,6 +16,7 @@ export class Player {
     this.walker = new Walker(scene);
     this.mode = 'bike';
     this.cr = null; // the crash in progress
+    this.noCrash = false; // set during a race: hits only bounce you back, you never fall off
   }
 
   /** The body the camera follows and places are found by. */
@@ -76,7 +77,7 @@ export class Player {
     const world = this.world;
     if (this.mode === 'bike') {
       this.bike.update(dt, inp, world, true);
-      if (this.bike.impact > CRASH.wall) { this.crash(this.bike.impact * Math.sign(this.bike.v || 1) * -1); return 'crash'; }
+      if (this.bike.impact > CRASH.wall && !this.noCrash) { this.crash(this.bike.impact * Math.sign(this.bike.v || 1) * -1); return 'crash'; }
       return null;
     }
     this.bike.update(dt, NO_INPUT, world, false);

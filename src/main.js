@@ -191,7 +191,7 @@ async function main() {
       if (d >= rad || a.down !== null) continue;
       if (onBike && sp > CRASH.knock) {
         traffic.knock(a, dx / (d || 1), dz / (d || 1));
-        if (sp > CRASH.person) { player.crash(b.v); return true; }
+        if (sp > CRASH.person && !player.noCrash) { player.crash(b.v); return true; }
         b.v *= 0.35;
       } else { push(a.x, a.z, rad); if (onBike) b.v *= 0.5; }
     }
@@ -199,7 +199,7 @@ async function main() {
       const o = r.bike, dx = o.x - b.x, dz = o.z - b.z, d = Math.hypot(dx, dz);
       if (d >= 1.3) continue;
       const rel = Math.abs(b.v - o.v * Math.cos(o.h - b.h));
-      if (rel > CRASH.rival) { player.crash(b.v); return true; }
+      if (rel > CRASH.rival && !player.noCrash) { player.crash(b.v); return true; }
       push(o.x, o.z, 1.3);
       b.v = Math.min(b.v, Math.max(o.v, b.v * 0.7));
     }
@@ -212,6 +212,7 @@ async function main() {
     last = t;
     const inp = game.paused || race.state === 'count' ? NO_INPUT : input.read();
     if (Number.isFinite(opts.fall) && player.cr) player.cr.t = opts.fall;
+    player.noCrash = race.state !== 'idle'; // no falling off during a race (user)
     const pev = player.update(dt, inp);
     if (pev === 'crash' || (!game.paused && player.mode !== 'crash' && bump())) onCrash();
     else if (pev === 'up') hud.setMode(player.mode);
