@@ -1,0 +1,19 @@
+{
+  "name": "babhana-village",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "data:osm": "node tools/fetch-osm.mjs",
+    "data:buildings": "node tools/fetch-buildings.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}

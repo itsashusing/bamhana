@@ -1,0 +1,42 @@
+[
+ {
+  "name": "Chauraha, Unnao–Hardoi road",
+  "type": "chauraha",
+  "x": 336.7,
+  "z": 1477.3,
+  "start": true
+ },
+ {
+  "name": "Jay Badadeo Baba mandir",
+  "type": "mandir_maidan",
+  "lat": 26.7128496,
+  "lon": 80.3779581,
+  "face": 0
+ },
+ {
+  "name": "Gopal Pur",
+  "type": "gopalpur",
+  "x": 800,
+  "z": 632
+ },
+ {
+  "name": "Prachin Janjaura Mata mandir",
+  "type": "janjaura",
+  "lat": 26.7218343,
+  "lon": 80.3824878
+ },
+ {
+  "name": "Babhana (Google ka pin)",
+  "lat": 26.7252337,
+  "lon": 80.3742163
+ },
+ {
+  "name": "Nahar ka pul",
+  "x": -66,
+  "z": -1068
+ },
+ {
+  "name": "Railway line",
+  "near": "rail"
+ }
+]
