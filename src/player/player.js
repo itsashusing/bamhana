@@ -72,12 +72,16 @@ export class Player {
     w.group.visible = true;
   }
 
+  /** Falling is off during a race and for CRASH.grace seconds after you get back on. */
+  canFall() { return !this.noCrash && !(this.grace > 0); }
+
   /** Returns 'crash' on the frame you fall off, 'up' when you are back on the bike. */
   update(dt, inp) {
     const world = this.world;
     if (this.mode === 'bike') {
       this.bike.update(dt, inp, world, true);
-      if (this.bike.impact > CRASH.wall && !this.noCrash) { this.crash(this.bike.impact * Math.sign(this.bike.v || 1) * -1); return 'crash'; }
+      this.grace = Math.max(0, (this.grace || 0) - dt);
+      if (this.bike.impact > CRASH.wall && this.canFall()) { this.crash(this.bike.impact * Math.sign(this.bike.v || 1) * -1); return 'crash'; }
       return null;
     }
     this.bike.update(dt, NO_INPUT, world, false);
@@ -128,6 +132,7 @@ export class Player {
       if (c.lift > 1.2) {
         b.v = 0;
         this.setMode('bike');
+        this.grace = CRASH.grace;
         return 'up';
       }
     }

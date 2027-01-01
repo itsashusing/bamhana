@@ -41,7 +41,7 @@ export const BIKE = { radius: 0.6, road: 22, roadBoost: 30, offRoad: 10, reverse
  * than `person`, or another rider with more than `rival` of speed between you, and you fall off.
  * Slower than `knock` a person only gets pushed aside.
  */
-export const CRASH = { wall: 6, person: 6, knock: 2.5, rival: 7 };
+export const CRASH = { wall: 12, person: 11, knock: 2.5, rival: 13, grace: 4 }; // m/s (12 = 43 km/h); grace: seconds after getting up with no fall
 /** The fall, in seconds from the hit: thrown till air, lying till lie, back on the feet at up, dusting off the clothes till dust. */
 export const FALL = { air: 0.45, lie: 1.7, up: 2.6, dust: 4.4 };
 export const WALK = { radius: 0.3, walk: 1.8, run: 4.5, back: -1.2, turn: 2.6, reach: 3.5 };

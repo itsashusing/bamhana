@@ -124,8 +124,12 @@ export class Bike {
     this.h += (inp.steer * dt * 1.9 * Math.min(1, Math.abs(v) / 4) * Math.sign(v || 1)) / (1 + Math.abs(v) / 18);
     const nx = this.x - Math.sin(this.h) * v * dt, nz = this.z - Math.cos(this.h) * v * dt;
     this.impact = 0;
-    if (world.houses.hit(nx, nz, BIKE.radius) || world.obstacles.hit(nx, nz, BIKE.radius * 0.8) || Math.abs(nx) > PLAY || Math.abs(nz) > PLAY) { this.impact = Math.abs(v); v *= -0.25; }
-    else { this.x = nx; this.z = nz; }
+    const blocked = (x, z) => world.houses.hit(x, z, BIKE.radius) || world.obstacles.hit(x, z, BIKE.radius * 0.8) || Math.abs(x) > PLAY || Math.abs(z) > PLAY;
+    if (!blocked(nx, nz)) { this.x = nx; this.z = nz; }
+    // a glancing hit slides along the wall and only slows you (user: "gir bahut jaldi jata hai")
+    else if (!blocked(nx, this.z)) { this.x = nx; v *= Math.exp(-2.5 * dt); }
+    else if (!blocked(this.x, nz)) { this.z = nz; v *= Math.exp(-2.5 * dt); }
+    else { this.impact = Math.abs(v); v *= -0.25; }
     this.v = v;
     this.t += dt;
 
