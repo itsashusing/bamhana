@@ -122,7 +122,7 @@ function prepareChauraha(p, houses, ways, rnd) {
         w: 8.5, h: 1.8, bg: '#d9483b', border: '#ffe08a',
         lines: [
           { text: 'ग्राम पंचायत बम्हना में आपका हार्दिक स्वागत है', size: 0.48, color: '#fff' },
-          { text: 'Mera Bamhana', size: 0.3, color: '#ffe08a' },
+          { text: 'Bamhana', size: 0.3, color: '#ffe08a' },
         ],
       });
       sign.position.y = 5.2;

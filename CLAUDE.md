@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-**Mera Bamhana** (मेरा बम्हना, "Jay Badadeo Baba"; renamed from "Bamhana Gaon" on 2027-01-01): a low-poly 3D open-world browser game of the user's real village, Bamhana / Babhana (Unnao, UP 209871). You ride a bike or walk on real roads past real houses and landmarks. Think GTA-style open world (the user's reference was the browser game Bhaukal City). Take its genre and visual level only: never copy its name, characters, missions or look.
+**Bamhana** (बम्हना, "Jay Badadeo Baba"; renamed from "Bamhana Gaon" to "Mera Bamhana", then to "Bamhana" on 2027-01-01, user): a low-poly 3D open-world browser game of the user's real village, Bamhana / Babhana (Unnao, UP 209871). You ride a bike or walk on real roads past real houses and landmarks. Think GTA-style open world (the user's reference was the browser game Bhaukal City). Take its genre and visual level only: never copy its name, characters, missions or look.
 
 Add a rule here whenever one comes up.
 

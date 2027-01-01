@@ -1,4 +1,4 @@
-# Mera Bamhana — Jay Badadeo Baba
+# Bamhana — Jay Badadeo Baba
 
 A low-poly 3D open-world game of Bamhana village (Unnao, UP). It runs in the browser (Three.js + Vite).
 
